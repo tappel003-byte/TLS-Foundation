@@ -1,0 +1,955 @@
+---
+// Which Method Fits Your House? — reference sheet.
+// Signature: the field bench. Six tools on a rail, then a fit board of
+// nine situations. Same data file feeds the on-screen sentences and the
+// one-page US Letter landscape print sheet.
+//
+// Not in the header, footer, Reference nav, or pageFlow until Tim
+// approves the preview. Outbound links on this page only.
+import Layout from '../layouts/Layout.astro';
+import {
+  board,
+  bySituation,
+  cellIsPublic,
+  draftLine,
+  labelMark,
+  labelReason,
+  methods,
+  showDrafts,
+  situations,
+  visibleLabel,
+  visibleSentence,
+} from '../data/methodMatrix';
+
+const title = 'Which Method Fits Your House? | TLS Foundations';
+const description =
+  'The right tool for one property can damage another. Compare six foundation repair methods with nine New Mexico situations before you sign a proposal.';
+const summary =
+  'Six repair methods against nine situations, from New Mexico field work. Helical piers are the usual workhorse. Push piers need enough building weight. Where a micropile is required, a push pier or a helical pier cannot be installed. Hold any proposal against the sheet. A chart cannot see your soil.';
+
+const pageUrl = 'https://www.tlsfoundations.com/method-comparison';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        datePublished: '2026-12-01',
+        dateModified: '2026-12-01',
+        headline: 'Which Method Fits Your House?',
+        description,
+        author: { '@type': 'Organization', name: 'TLS Foundations', url: 'https://www.tlsfoundations.com' },
+        publisher: { '@type': 'Organization', name: 'TLS Foundations', url: 'https://www.tlsfoundations.com' },
+        about: { '@type': 'Thing', name: 'Foundation repair methods' },
+        mainEntityOfPage: pageUrl,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.tlsfoundations.com' },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Foundation Repair Methods',
+            item: 'https://www.tlsfoundations.com/foundation-repair-methods',
+          },
+          { '@type': 'ListItem', position: 3, name: 'Which Method Fits Your House?', item: pageUrl },
+        ],
+      },
+    ],
+  },
+];
+
+const facts = [
+  'Helical piers are the workhorse for New Mexico soils.',
+  'Building weight decides whether push piers can be used at all.',
+  'Where a micropile is needed, a push pier or helical pier cannot be installed.',
+];
+
+const questions = [
+  'What holds this up, and what does it push against?',
+  'How deep will it go, and how will you know it got there?',
+  'Can my walls and footing take the installation?',
+  'Is water still getting in?',
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  schema={schema}
+  footer="minimal"
+  summary={summary}
+  pageName="Which Method Fits"
+>
+  <div class="mc-page">
+    <div class="mc-screen">
+      <header class="page-hero">
+        <div class="page-hero-inner">
+          <span class="hero-eyebrow">Reference · New Mexico field experience</span>
+          <h1>Which Method Fits <em>Your House?</em></h1>
+          <p class="page-hero-sub">
+            The right tool for one property can damage another. Pick what describes yours, then compare it with any proposal you were given.
+          </p>
+        </div>
+      </header>
+
+      <div class="cost-band">
+        <p>In general, push piers cost the least, helical piers more, micropiles the most. Depth, access and soil change that.</p>
+      </div>
+
+      <div class="mc-wrap">
+        <section class="block" aria-labelledby="bench-heading">
+          <div class="section-label">
+            <span class="section-label-bar"></span>
+            <span class="section-label-text">The field bench</span>
+          </div>
+          <h2 id="bench-heading">The right tool for the job.</h2>
+          <p class="block-lede">
+            Six methods sit on the bench. Nine situations are the jobs. A published rating is one sentence you can read on its own: the method, the situation, and the reason.
+          </p>
+
+          <figure class="bench">
+            <div class="bench-bays">
+              {
+                methods.map((method, index) => (
+                  <a class="bay" href={method.href}>
+                    <span class="bay-index">{String(index + 1).padStart(2, '0')}</span>
+                    <svg class="bay-icon" viewBox="0 0 64 80" aria-hidden="true" focusable="false">
+                      {method.id === 'helical' && (
+                        <>
+                          <line class="tool-ink" x1="32" y1="4" x2="32" y2="76" stroke-width="2.5" />
+                          <path class="tool-gold" d="M14 20c10 6 26 6 36 0M14 26c10-6 26-6 36 0" />
+                          <path class="tool-gold" d="M14 40c10 6 26 6 36 0M14 46c10-6 26-6 36 0" />
+                          <path class="tool-gold" d="M14 60c10 6 26 6 36 0M14 66c10-6 26-6 36 0" />
+                        </>
+                      )}
+                      {method.id === 'push' && (
+                        <>
+                          <path class="tool-ink" d="M12 8h40v10H12z" />
+                          <path class="tool-gold" d="M18 18h10v8H18zM36 18h10v8H36z" />
+                          <line class="tool-ink" x1="32" y1="26" x2="32" y2="68" stroke-width="3" />
+                          <path class="tool-gold" d="M22 64l10 12 10-12" />
+                        </>
+                      )}
+                      {method.id === 'micropile' && (
+                        <>
+                          <line class="tool-ink" x1="32" y1="4" x2="32" y2="52" stroke-width="2" />
+                          <circle class="tool-gold" cx="32" cy="18" r="6" />
+                          <path class="tool-ink" d="M32 52l-12 18h24z" />
+                          <path class="tool-gold" d="M16 74h32" />
+                        </>
+                      )}
+                      {method.id === 'grout' && (
+                        <>
+                          <rect class="tool-ink" x="6" y="12" width="20" height="28" />
+                          <path class="tool-ink" d="M26 22h18v34" />
+                          <path class="tool-ink" d="M6 66h52" />
+                          <path class="tool-gold" d="M28 66c2 12 12 16 20 8" />
+                          <path class="tool-gold" d="M12 72h8M12 76h14" />
+                        </>
+                      )}
+                      {method.id === 'foam' && (
+                        <>
+                          <path class="tool-ink" d="M6 34h52" stroke-width="3" />
+                          <line class="tool-ink" x1="30" y1="34" x2="30" y2="46" />
+                          <circle class="tool-gold" cx="24" cy="56" r="12" />
+                          <circle class="tool-gold" cx="42" cy="60" r="9" />
+                        </>
+                      )}
+                      {method.id === 'drainage' && (
+                        <>
+                          <path class="tool-ink" d="M16 8v46" stroke-width="3" />
+                          <path class="tool-ink" d="M16 54h42" />
+                          <path class="tool-gold" d="M16 54c14 12 30 14 42 6" />
+                          <path class="tool-ink" d="M40 22c0 8 10 8 10 16" />
+                          <circle class="tool-gold-fill" cx="50" cy="42" r="2.6" />
+                        </>
+                      )}
+                    </svg>
+                    <span class="bay-name">{method.name}</span>
+                    {method.cost && <span class="bay-cost">{method.cost}</span>}
+                  </a>
+                ))
+              }
+            </div>
+            <div class="bench-rail" aria-hidden="true"><span class="bench-rail-inlay"></span></div>
+            <figcaption>Six tools, drawn the way a field crew lays them out. The job picks the tool. The tool does not pick the job.</figcaption>
+          </figure>
+        </section>
+
+        <section class="block" aria-labelledby="board-heading">
+          <div class="section-label">
+            <span class="section-label-bar"></span>
+            <span class="section-label-text">The fit board</span>
+          </div>
+          <div class="board-head">
+            <h2 id="board-heading">Hold a proposal against the board.</h2>
+            <button type="button" class="print-btn" id="print-sheet-btn">Print the one-page sheet</button>
+          </div>
+          <p class="legend">
+            Fits, Depends, and Wrong are published ratings. A cell that says “Depends on your site. Call us.” has no rating.
+          </p>
+
+          <div class="board-scroll">
+            <table class="board">
+              <caption class="sr-only">
+                Six foundation repair methods against nine situations. Published cells show a short rating. Unpublished cells say “{draftLine}” and do not show a rating.
+              </caption>
+              <thead>
+                <tr>
+                  <th class="method-head" scope="col">Method</th>
+                  {
+                    situations.map((situation) => (
+                      <th scope="col">
+                        {situation.href ? (
+                          <a href={situation.href}>{situation.label}</a>
+                        ) : (
+                          <span class="sit-plain">{situation.label}</span>
+                        )}
+                      </th>
+                    ))
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  board.map(({ method, cells }) => (
+                    <tr>
+                      <th class="method-head" scope="row">
+                        <a class="method-link" href={method.href}>{method.name}</a>
+                        {method.cost && <span class="method-cost">{method.cost}</span>}
+                      </th>
+                      {
+                        cells.map((cell) => (
+                          <td class:list={['stamp', cellIsPublic(cell) ? `is-${cell.rating}` : 'is-unpublished']}>
+                            {cellIsPublic(cell) ? (
+                              <>
+                                <span class="stamp-mark">{labelMark(cell)}</span>
+                                <span class="stamp-reason">{labelReason(cell)}</span>
+                              </>
+                            ) : (
+                              draftLine
+                            )}
+                          </td>
+                        ))
+                      }
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="board-swipe">Swipe sideways to see all nine situations.</p>
+          <p class="soils-note">
+            A chart cannot see your soil. In some areas we know the ground well enough to go straight to the repair. In others we need soils information first.
+          </p>
+          <p class="print-hint">The print sheet is one US Letter page, landscape. Use the button, or your browser’s print command.</p>
+        </section>
+
+        <section class="block" aria-labelledby="facts-heading">
+          <div class="section-label">
+            <span class="section-label-bar"></span>
+            <span class="section-label-text">Three facts</span>
+          </div>
+          <h2 id="facts-heading">Stated plainly.</h2>
+          <ol class="facts">
+            {facts.map((fact) => <li>{fact}</li>)}
+          </ol>
+        </section>
+
+        <section class="block" aria-labelledby="read-heading">
+          <div class="section-label">
+            <span class="section-label-bar"></span>
+            <span class="section-label-text">Read it by the job</span>
+          </div>
+          <h2 id="read-heading">Every published rating, in one sentence.</h2>
+          <p class="block-lede">
+            Pick the situation that describes the house. Read the six sentences against the proposal in front of you.
+          </p>
+          <div class="jobs">
+            {
+              bySituation.map(({ situation, entries }, index) => (
+                <article class="job" id={situation.id}>
+                  <header class="job-head">
+                    <span class="job-index">{String(index + 1).padStart(2, '0')}</span>
+                    <h3>
+                      {situation.href ? <a href={situation.href}>{situation.label}</a> : situation.label}
+                    </h3>
+                  </header>
+                  <ul class="job-cells">
+                    {
+                      entries.map(({ method, cell }) => (
+                        <li class:list={['job-cell', cellIsPublic(cell) ? `is-${cell.rating}` : 'is-unpublished']}>
+                          <a class="job-method" href={method.href}>{method.name}</a>
+                          {cellIsPublic(cell) && <p class="job-label">{cell.shortLabel}</p>}
+                          <p class="job-sentence">{visibleSentence(cell)}</p>
+                        </li>
+                      ))
+                    }
+                  </ul>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="ask-heading">
+          <div class="section-label">
+            <span class="section-label-bar"></span>
+            <span class="section-label-text">Ask before you sign</span>
+          </div>
+          <h2 id="ask-heading">Four questions for any proposal.</h2>
+          <ol class="asks">
+            {questions.map((question) => <li>{question}</li>)}
+          </ol>
+        </section>
+
+        <section class="block" aria-labelledby="other-heading">
+          <div class="section-label">
+            <span class="section-label-bar"></span>
+            <span class="section-label-text">Not a repair</span>
+          </div>
+          <h2 id="other-heading">Two answers that are not repairs.</h2>
+          <p class="prose">
+            <a href="/monitoring-deep-dive">Monitoring</a> and <a href="/custom-solutions-deep-dive">custom solutions</a> are answers that are not repairs. Monitoring watches movement before a repair is chosen. A custom solution is for a house that does not fit one of the six methods.
+          </p>
+        </section>
+
+        <section class="closer" aria-labelledby="closer-heading">
+          <h2 id="closer-heading">Call or text.</h2>
+          <p class="closer-phone">
+            <a href="tel:5059914180">Call</a>
+            {' or '}
+            <a href="sms:5059914180">text</a>
+            {' '}
+            <a class="phone-num" href="tel:5059914180">(505) 991-4180</a>
+          </p>
+          <p class="closer-back">
+            <a href="/foundation-repair-methods">Foundation repair methods</a>
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <section class="mc-print" aria-hidden="true">
+      <div class="print-top">
+        <p class="print-kicker">TLS Foundations · New Mexico</p>
+        <p class="print-title">Which Method Fits Your House?</p>
+        <p class="print-phone">(505) 991-4180 · call or text</p>
+      </div>
+      <p class="print-cost">In general, push piers cost the least, helical piers more, micropiles the most. Depth, access and soil change that.</p>
+      <table class="print-table">
+        <thead>
+          <tr>
+            <th>Situation</th>
+            {methods.map((method) => <th>{method.printName}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            bySituation.map(({ situation, entries }) => (
+              <tr>
+                <th>{situation.label}</th>
+                {
+                  entries.map(({ cell }) => (
+                    <td class:list={[cellIsPublic(cell) ? `is-${cell.rating}` : 'is-unpublished']}>{visibleLabel(cell)}</td>
+                  ))
+                }
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="print-soils">
+        A chart cannot see your soil. In some areas we know the ground well enough to go straight to the repair. In others we need soils information first.
+      </p>
+      <p class="print-legend">
+        Fits, Depends, and Wrong are published ratings. “{draftLine}” is not a rating. Drainage and grading is often the least expensive overall. tlsfoundations.com/method-comparison
+      </p>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  document.getElementById('print-sheet-btn')?.addEventListener('click', () => {
+    window.print();
+  });
+</script>
+
+<style>
+  .mc-page {
+    background: var(--cream);
+    color: var(--dark);
+  }
+
+  .page-hero {
+    background: var(--blue);
+    padding: 56px 32px 44px;
+    border-bottom: 3px solid var(--gold);
+  }
+  .page-hero-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: block;
+    margin-bottom: 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  .page-hero h1 {
+    max-width: 16ch;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--white);
+  }
+  .page-hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .page-hero-sub {
+    max-width: 42rem;
+    margin-top: 18px;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .cost-band {
+    background: var(--sand);
+    border-bottom: 1px solid var(--stone);
+  }
+  .cost-band p {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--blue-dark);
+  }
+
+  .mc-wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 36px 32px 72px;
+  }
+
+  .block { margin-top: 48px; }
+  .block:first-child { margin-top: 8px; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .section-label-bar {
+    width: 28px;
+    height: 2px;
+    background: var(--gold);
+  }
+  .section-label-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-text);
+  }
+
+  .block h2,
+  .closer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--blue-dark);
+  }
+  .block-lede,
+  .prose {
+    max-width: 44rem;
+    margin-top: 12px;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .mc-screen a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+  }
+  .mc-screen a:hover { color: var(--gold-text); }
+  .mc-screen a:focus-visible {
+    outline: 2px solid var(--gold-text);
+    outline-offset: 3px;
+  }
+
+  .bench { margin-top: 22px; }
+  .bench-bays {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    padding: 14px 12px 12px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 28%),
+      var(--sand);
+    border: 1px solid var(--stone);
+    border-bottom: none;
+  }
+  .bay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 8px 6px 10px;
+    text-align: center;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.45);
+  }
+  .bay:hover { background: var(--white); }
+  .bay-index {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--gold-text);
+  }
+  .bay-icon {
+    width: 64px;
+    height: 72px;
+    color: var(--blue-dark);
+  }
+  .tool-ink { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tool-gold { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tool-gold-fill { fill: var(--gold); stroke: none; }
+  .bay-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    line-height: 1.2;
+    color: var(--blue);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+  }
+  .bay-cost {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .bench-rail {
+    display: flex;
+    align-items: center;
+    height: 16px;
+    padding: 0 10px;
+    background: var(--blue-dark);
+  }
+  .bench-rail-inlay {
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+  }
+  .bench figcaption {
+    padding: 8px 2px 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+
+  .board-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 20px;
+  }
+  .print-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--blue);
+    border: none;
+    padding: 12px 16px;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: var(--blue-dark); }
+  .print-btn:focus-visible {
+    outline: 2px solid var(--gold-text);
+    outline-offset: 3px;
+  }
+
+  .legend,
+  .soils-note,
+  .print-hint {
+    max-width: 46rem;
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .board-swipe { display: none; }
+  .soils-note {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: var(--white);
+    border-left: 3px solid var(--gold);
+    color: var(--blue-dark);
+  }
+  .print-hint {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .board-scroll {
+    margin-top: 16px;
+    overflow-x: auto;
+    max-width: 100%;
+    border: 1px solid var(--stone);
+    background: var(--white);
+  }
+  .board {
+    width: 100%;
+    min-width: 1120px;
+    border-collapse: collapse;
+  }
+  .board th,
+  .board td {
+    padding: 8px 7px;
+    vertical-align: top;
+    border: 1px solid var(--stone);
+    text-align: left;
+  }
+  .board thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--sand);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--blue-dark);
+  }
+  .board .method-head {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    width: 168px;
+    min-width: 168px;
+    background: var(--cream);
+    box-shadow: 1px 0 0 var(--stone);
+  }
+  .board thead .method-head {
+    z-index: 3;
+    background: var(--sand);
+  }
+  .method-link {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .method-cost,
+  .sit-plain {
+    display: block;
+    margin-top: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .sit-plain { margin-top: 0; color: var(--blue-dark); font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; font-weight: 600; }
+
+  .stamp { background: var(--white); }
+  .stamp-mark {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .stamp-reason {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--dark);
+  }
+  .stamp.is-fits { background: rgba(var(--gold-rgb), 0.16); }
+  .stamp.is-fits .stamp-mark { color: var(--gold-text); }
+  .stamp.is-depends .stamp-mark { color: var(--blue); }
+  .stamp.is-wrong { background: var(--sand); }
+  .stamp.is-wrong .stamp-mark { color: var(--slate); }
+  .stamp.is-unpublished {
+    background: var(--cream);
+    border-style: dashed;
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--dark);
+  }
+
+  .facts,
+  .asks {
+    margin-top: 16px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .facts li,
+  .asks li {
+    padding: 16px 16px 16px 18px;
+    background: var(--white);
+    border-top: 2px solid var(--gold);
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .asks {
+    counter-reset: ask;
+    max-width: 46rem;
+  }
+  .asks li {
+    counter-increment: ask;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: baseline;
+  }
+  .asks li::before {
+    content: counter(ask, decimal-leading-zero);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--gold-text);
+  }
+
+  .jobs { margin-top: 18px; display: grid; gap: 22px; }
+  .job {
+    padding: 16px 16px 18px;
+    background: var(--white);
+    border: 1px solid var(--stone);
+  }
+  .job-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .job-index {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--gold-text);
+  }
+  .job-head h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--blue-dark);
+  }
+  .job-cells {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .job-cell {
+    min-width: 0;
+    padding: 12px 12px 14px;
+    background: var(--cream);
+    border-left: 4px solid var(--stone);
+  }
+  .job-cell.is-fits { border-left-color: var(--gold); }
+  .job-cell.is-depends { border-left-color: var(--blue-mid); }
+  .job-cell.is-wrong { border-left-color: var(--slate); }
+  .job-cell.is-unpublished {
+    border: 1px dashed var(--stone);
+    background: var(--white);
+  }
+  .job-method {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  .job-label {
+    margin-top: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--blue-dark);
+  }
+  .job-cell.is-fits .job-label { color: var(--gold-text); }
+  .job-cell.is-wrong .job-label { color: var(--slate); }
+  .job-sentence {
+    margin-top: 6px;
+    font-size: 16.5px;
+    line-height: 1.45;
+  }
+
+  .closer {
+    margin-top: 48px;
+    padding: 28px 22px;
+    background: var(--blue);
+    color: var(--white);
+  }
+  .closer h2 { color: var(--white); }
+  .closer a { color: var(--gold-light); text-decoration-color: var(--gold-light); }
+  .closer a:hover { color: var(--white); }
+  .closer-phone,
+  .closer-back {
+    margin-top: 10px;
+    font-size: 20px;
+    line-height: 1.4;
+  }
+  .phone-num {
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .mc-print { display: none; }
+
+  @media (max-width: 900px) {
+    .facts { grid-template-columns: 1fr; }
+    .bench-bays { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 1180px) {
+    .board-swipe {
+      display: block;
+      margin-top: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .page-hero { padding: 36px 16px 28px; }
+    .page-hero h1 { font-size: clamp(34px, 10vw, 48px); }
+    .page-hero-sub { font-size: 17px; }
+    .cost-band p { padding: 14px 16px; font-size: 16px; }
+    .mc-wrap { padding: 24px 16px 56px; }
+    .job-cells { grid-template-columns: 1fr; }
+    .bench-bays { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bay-name { font-size: 16px; }
+    .closer-phone,
+    .closer-back { font-size: 18px; }
+  }
+
+  @media print {
+    @page { size: letter landscape; margin: 0.32in; }
+
+    :global(html),
+    :global(body) {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+    }
+    :global(.skip-link),
+    :global(.site-header),
+    :global(header),
+    :global(footer),
+    :global(#tls-btt),
+    :global(#tls-summarize-btn),
+    :global(#tls-summarize-overlay),
+    :global(#tls-summarize-panel),
+    :global(.tls-pagenav-group) {
+      display: none !important;
+    }
+    :global(main) { margin: 0 !important; padding: 0 !important; }
+
+    .mc-screen { display: none !important; }
+    .mc-page { background: #fff !important; }
+    .mc-print {
+      display: block !important;
+      width: 10.36in;
+      color: #1a1a1a;
+      background: #fff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .print-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .print-kicker,
+    .print-phone {
+      margin: 0;
+      font-family: 'DM Mono', monospace;
+      font-size: 10pt;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .print-title {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 18pt;
+      line-height: 1;
+      color: var(--blue-dark);
+    }
+    .print-cost,
+    .print-soils,
+    .print-legend {
+      margin: 6px 0 0;
+      font-size: 9.5pt;
+      line-height: 1.25;
+    }
+    .print-table {
+      width: 100%;
+      margin-top: 6px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .print-table th,
+    .print-table td {
+      padding: 5px 4px;
+      border: 0.6pt solid #1b3a5c;
+      vertical-align: top;
+      font-size: 10pt;
+      line-height: 1.2;
+      font-weight: 400;
+      text-align: left;
+      hyphens: manual;
+    }
+    .print-table thead th,
+    .print-table tbody th {
+      font-family: 'DM Mono', monospace;
+      font-size: 8pt;
+      font-weight: 500;
+      letter-spacing: 0;
+      background: #f5efe6;
+    }
+    .print-table tbody th { width: 1.55in; }
+    .print-table td.is-fits { box-shadow: inset 2px 0 0 #d4af37; }
+    .print-table td.is-depends { box-shadow: inset 2px 0 0 #2a5480; }
+    .print-table td.is-wrong { box-shadow: inset 2px 0 0 #4a5568; }
+    .print-table td.is-unpublished { background: #f7f4ef; }
+  }
+</style>
