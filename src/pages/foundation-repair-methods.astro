@@ -193,6 +193,7 @@ const schema = [
         </div>
         <h2 class="reveal">The method follows the problem. <em>These are the tools.</em></h2>
         <p class="reveal">Six repair methods below, plus two calls that aren't repairs at all — knowing when to wait, and knowing when nothing standard fits. Click or tap any one to see what it's actually for.</p>
+        <p class="reveal">Not sure which fits your house? <a class="compare-link" href="/method-comparison">See the comparison.</a></p>
 
         <div class="methods-grid reveal">
           <div class="method-card" id="helical-piers" role="button" tabindex="0" aria-label="Expand to learn more about Helical Piers">
@@ -915,6 +916,13 @@ const schema = [
     border-radius: 3px;
     margin-top: 16px;
   }
+  .compare-link {
+    color: var(--blue);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+  }
+  .compare-link:hover { color: var(--gold-text); }
   .method-deep-link {
     display: inline-block;
     margin-top: 14px;

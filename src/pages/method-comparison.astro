@@ -4,9 +4,8 @@
 // nine situations. Same data file feeds the on-screen sentences and the
 // one-page US Letter landscape print sheet.
 //
-// Not in the header, footer, Reference nav, or pageFlow until Tim
-// approves the preview. Outbound links on this page only.
 import Layout from '../layouts/Layout.astro';
+import ReferenceNav from '../components/ReferenceNav.astro';
 import {
   board,
   bySituation,
@@ -82,6 +81,7 @@ const questions = [
   footer="minimal"
   summary={summary}
   pageName="Which Method Fits"
+  nextPage={{ path: '/job-notes', name: 'Job Notes' }}
 >
   <div class="mc-page">
     <div class="mc-screen">
@@ -331,6 +331,7 @@ const questions = [
           </p>
         </section>
       </div>
+      <ReferenceNav />
     </div>
 
     <section class="mc-print" aria-hidden="true">
