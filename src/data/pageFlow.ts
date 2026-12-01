@@ -61,6 +61,7 @@ export const pageFlow: { path: string; name: string }[] = [
   { path: '/glossary', name: 'Glossary' },
   { path: '/expansive-soil', name: 'Expansive Soil' },
   { path: '/collapsible-soil', name: 'Collapsible Soil' },
+  { path: '/method-comparison', name: 'Which Method Fits' },
   { path: '/job-notes', name: 'Job Notes' },
   { path: '/symptom-guide', name: 'Symptom Guide' }, // Interactive Tools
   { path: '/cause-library', name: 'Cause Library' },
