@@ -1,0 +1,222 @@
+---
+// Commercial page for a New Mexico general contractor or project engineer.
+// Slug is /commercial: the readers are a contractor and an engineer, and
+// the work is commercial repair plus new-construction installation.
+// Not wired into nav, footer, page flow, or llms.txt.
+import Layout from '../layouts/Layout.astro';
+
+const title = 'You already know us | TLS Foundations';
+const description =
+  'Tim Appel and Lee Hopkins live here and show up at the project meeting. New-construction installation and commercial repair of helical piers, push piers, micropiles, and compaction grouting, installed to the engineer of record’s design.';
+const summary =
+  'Tim Appel and Lee Hopkins live here and are in the room at the project meeting. TLS Foundations is not a franchise and is not tied to one manufacturer. The work is new-construction installation and commercial repair of helical piers, push piers, micropiles, and compaction grouting. Installation follows the engineer of record’s design, and the installation records come back. Design-assist or a limited design-build is available when that is the right fit.';
+const pageUrl = 'https://www.tlsfoundations.com/commercial';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    datePublished: '2026-12-02',
+    dateModified: '2026-12-02',
+    headline: 'You already know us',
+    description,
+    author: { '@type': 'Organization', name: 'TLS Foundations', url: 'https://www.tlsfoundations.com' },
+    publisher: { '@type': 'Organization', name: 'TLS Foundations', url: 'https://www.tlsfoundations.com' },
+    mainEntityOfPage: pageUrl,
+    url: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.tlsfoundations.com' },
+      { '@type': 'ListItem', position: 2, name: 'You already know us', item: pageUrl },
+    ],
+  },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  footer="minimal"
+  schema={schema}
+  summary={summary}
+  pageName="You already know us"
+>
+  <div class="tls-article" id="top">
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <span class="hero-eyebrow">Commercial</span>
+        <h1>You already know <em>us</em></h1>
+      </div>
+    </section>
+
+    <div class="article-outer">
+      <article class="article-body">
+        <p class="article-lede">Tim Appel and Lee Hopkins live here. They are the owners in the room at the project meeting. This is not out-of-state ownership.</p>
+
+        <div class="article-section" id="the-work">
+          <h2>The <em>work</em></h2>
+          <p>New-construction installation is one use. Commercial repair is the other.</p>
+          <p>Both use the same deep foundation elements: helical piers, push piers, micropiles, and compaction grouting.</p>
+        </div>
+
+        <div class="article-section" id="manufacturers">
+          <h2>Not one <em>manufacturer</em></h2>
+          <p>The work is not tied to one manufacturer. There are three manufacturers, and three ICC reports.</p>
+        </div>
+
+        <div class="article-section" id="not-a-franchise">
+          <h2>Not a <em>franchise</em></h2>
+          <p>A franchise is the usual model in New Mexico. This is not a franchise.</p>
+        </div>
+
+        <div class="article-section" id="engineer-of-record">
+          <h2>The engineer of <em>record</em></h2>
+          <p>We install to the engineer of record’s design. We turn in the installation records.</p>
+          <p>Where it is the right fit, we can support design-assist, or a limited design-build. The engineer of record keeps the design.</p>
+        </div>
+
+        <div class="article-section" id="delegated-design">
+          <h2>Delegated <em>design</em></h2>
+          <p>Delegated design means the pile design is prepared for the engineer of record to review. The submittal is that design, the ICC reports, and the installation records from the field. Third-party engineering is a separate engineer, outside this company, reviewing or sealing that work when the project asks for it.</p>
+        </div>
+
+        <section class="closer">
+          <p>
+            <a href="tel:5059914180" class="body-link">Call</a>
+            {' or '}
+            <a href="sms:5059914180" class="body-link">text</a>
+            {' '}
+            <a href="tel:5059914180" class="body-link">(505) 991-4180</a>.
+            You reach the owner, or leave word.
+          </p>
+        </section>
+      </article>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .tls-article {
+    --blue: #1b3a5c;
+    --blue-dark: #0d2238;
+    --tls-gold: var(--gold);
+    --tls-sand: #f5efe6;
+    --tls-stone: #e0d5c5;
+    --tls-slate: #4a5568;
+    --muted: #54626f;
+    --dark: #1a1a1a;
+    --gutter: 64px;
+    --content-max: 1100px;
+    --article-max: 720px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px;
+    background: #fff;
+    color: var(--dark);
+    line-height: 1.9;
+  }
+  .tls-article :global(.body-link) {
+    color: var(--blue);
+    text-decoration: underline;
+    text-decoration-color: var(--tls-gold);
+    text-underline-offset: 3px;
+  }
+  .tls-article :global(.body-link):hover {
+    color: var(--gold-text);
+  }
+  .page-hero {
+    background: var(--blue);
+    padding: 52px var(--gutter) 44px;
+    border-bottom: 2px solid var(--tls-gold);
+  }
+  .page-hero-inner {
+    max-width: var(--content-max);
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 16px;
+  }
+  .page-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 0;
+  }
+  .page-hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .article-outer {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 64px var(--gutter) 80px;
+  }
+  .article-body {
+    max-width: var(--article-max);
+    margin: 0 auto;
+  }
+  .article-lede {
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--tls-slate);
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--tls-stone);
+  }
+  .article-section {
+    margin-bottom: 56px;
+  }
+  .article-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2.5vw, 26px);
+    font-weight: 400;
+    color: var(--blue);
+    line-height: 1.2;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--tls-stone);
+  }
+  .article-section h2 em {
+    font-style: italic;
+    color: var(--gold-text);
+  }
+  .article-section p {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--tls-slate);
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+  .article-section p:last-child {
+    margin-bottom: 0;
+  }
+  .closer {
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid var(--tls-stone);
+    max-width: 40rem;
+  }
+  .closer p {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--tls-slate);
+  }
+
+  @media (max-width: 768px) {
+    .tls-article { --gutter: 24px; }
+    .page-hero { padding: 40px var(--gutter) 32px; }
+    .article-outer { padding: 40px var(--gutter) 56px; }
+  }
+</style>
