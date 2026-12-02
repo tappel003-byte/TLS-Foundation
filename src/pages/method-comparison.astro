@@ -155,7 +155,7 @@ const questions = [
               </tbody>
             </table>
           </div>
-          <p class="board-swipe">Swipe sideways to see all nine situations.</p>
+          <p class="board-swipe">Slide sideways to see the other situations.</p>
           <p class="soils-note">
             A chart cannot see your soil. In some areas we know the ground well enough to go straight to the repair. In others we need soils information first.
           </p>
@@ -372,19 +372,39 @@ const questions = [
     line-height: 1.7;
     color: var(--slate);
   }
-  .board-swipe { display: none; }
+  .board-swipe {
+    margin-top: 10px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
   .soils-note { margin-top: 28px; }
   .print-hint { margin-top: 12px; color: var(--muted); }
 
   .board-scroll {
     margin-top: 28px;
-    overflow-x: auto;
     max-width: 100%;
+    max-height: min(70vh, 640px);
+    overflow: scroll;
+  }
+  .board-scroll::-webkit-scrollbar {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+  }
+  .board-scroll::-webkit-scrollbar-track {
+    background: var(--sand);
+  }
+  .board-scroll::-webkit-scrollbar-thumb {
+    background: var(--blue);
+    border: 3px solid var(--sand);
   }
   .board {
-    width: 100%;
+    width: 1680px;
     min-width: 1680px;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     table-layout: fixed;
   }
   .board th,
@@ -397,8 +417,9 @@ const questions = [
   .board thead th {
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 2;
     background: var(--cream);
+    box-shadow: inset 0 -1px 0 var(--stone);
     font-family: 'Source Serif 4', Georgia, serif;
     font-size: 15px;
     font-weight: 600;
@@ -408,12 +429,16 @@ const questions = [
   .board .method-head {
     position: sticky;
     left: 0;
-    z-index: 2;
+    z-index: 3;
     width: 180px;
     min-width: 180px;
     background: var(--cream);
+    box-shadow: inset -1px 0 0 var(--stone);
   }
-  .board thead .method-head { z-index: 3; }
+  .board thead .method-head {
+    z-index: 4;
+    box-shadow: inset -1px 0 0 var(--stone), inset 0 -1px 0 var(--stone);
+  }
   .method-link {
     display: block;
     font-family: 'Playfair Display', serif;
@@ -504,21 +529,7 @@ const questions = [
   .mc-print { display: none; }
 
   @media (max-width: 1180px) {
-    .board-scroll {
-      overflow: auto;
-      max-height: 70vh;
-    }
-    .board thead th,
-    .board .method-head {
-      background: var(--cream);
-    }
-    .board-swipe {
-      display: block;
-      margin-top: 10px;
-      font-family: 'Source Serif 4', Georgia, serif;
-      font-size: 16px;
-      color: var(--muted);
-    }
+    .board-scroll { max-height: 70vh; }
   }
 
   @media (max-width: 720px) {
@@ -538,8 +549,8 @@ const questions = [
       scroll-padding-left: 108px;
     }
     .board {
-      width: calc(108px + 9 * 236px);
-      min-width: calc(108px + 9 * 236px);
+      width: calc(108px + 9 * 200px);
+      min-width: calc(108px + 9 * 200px);
     }
     .board .method-head {
       width: 108px;
@@ -548,7 +559,7 @@ const questions = [
     }
     .board thead th:not(.method-head),
     .board td {
-      width: 236px;
+      width: 200px;
       scroll-snap-align: start;
     }
     .method-cost { display: none; }
