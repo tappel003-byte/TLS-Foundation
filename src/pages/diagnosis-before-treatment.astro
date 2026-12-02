@@ -1,15 +1,15 @@
 ---
-// Diagnosis Before Treatment — a reference note. The reader is left to
-// connect the fields below to a house. No company names, no account of
-// what foundation contractors do.
+// Diagnosis Before Treatment — a reference note. The opening is a clinic
+// that quotes surgery before anyone looks. Medicine carries the page.
+// The parallel to a house stays implicit. No company names.
 import Layout from '../layouts/Layout.astro';
 import ReferenceNav from '../components/ReferenceNav.astro';
 
 const title = 'Diagnosis Before Treatment | TLS Foundations';
 const description =
-  'In most fields where being wrong is expensive, diagnosis comes before treatment. A look at how medicine and other high-stakes fields separate looking from treating.';
+  'A headache is not a quote for surgery before anyone has looked. Medicine triages, has technicians gather data, and has a specialist decide from the exam. Before major work, you should be able to read what was found.';
 const summary =
-  'In most fields where being wrong is expensive, diagnosis comes before treatment. Medicine, engineering, environmental review, and home and termite inspections put a written step between looking and treating. A written diagnosis should come before major work on a house.';
+  'A person with a headache is not quoted for brain surgery before any history, exam, or imaging. In medicine, a patient is triaged, vitals and a history are taken, someone examines them, technicians gather data, and a specialist decides. The diagnosis can lead to a test, diet and exercise, a different explanation, a return visit, or surgery. Before you build, a geotechnical investigation reads what will support the house. A home inspection writes down what was found and what is still unclear. Before major work, you should be able to read why the proposed work follows from the findings.';
 const pageUrl = 'https://www.tlsfoundations.com/diagnosis-before-treatment';
 
 const schema = [
@@ -17,7 +17,7 @@ const schema = [
     '@context': 'https://schema.org',
     '@type': 'Article',
     datePublished: '2026-12-01',
-    dateModified: '2026-12-01',
+    dateModified: '2026-12-02',
     headline: 'Diagnosis Before Treatment',
     description,
     author: { '@type': 'Organization', name: 'TLS Foundations', url: 'https://www.tlsfoundations.com' },
@@ -56,45 +56,31 @@ const schema = [
     <div class="article-outer">
       <article class="article-body">
         <p class="article-lede">A person walks into a clinic with a headache and is immediately quoted for brain surgery, with a same-day discount, before any history, exam, or imaging.</p>
-        <p class="after-lede">What if this were normal in medicine? What if every high-stakes diagnostic field worked this way?</p>
+        <p class="after-lede">What if that were normal? What if every high-stakes field worked this way?</p>
 
         <div class="article-section" id="medicine">
           <h2>How medicine <em>works</em></h2>
-          <p>A patient is triaged, vitals are taken, and a history is gathered.</p>
-          <p>The diagnosis can then lead anywhere: diet and exercise, the finding that it is something else, a plan to watch it and come back, or surgery. The exam decides. It does not work the other way around.</p>
+          <p>A patient is triaged. Vitals are taken. A history is gathered. Someone examines them. These are how a visit finds out what it is looking at. They happen as the visit requires. They are not a treatment, and they are not one script.</p>
+          <p>Technicians gather tests and data. A specialist interprets that and decides. The measurements and the decision are different jobs. The specialist is the one who says what the record means.</p>
+          <p>The diagnosis can then lead anywhere: a test, diet and exercise, "it's something else," a plan to watch it and come back, or surgery. Those are different places the evidence can go. They are not steps in a fixed order. The exam decides.</p>
+          <p>No one in the room starts from the procedure. If there is a procedure, it follows what was found. A headache can end in many places. Surgery is one of them. It is not assumed when the person walks in.</p>
         </div>
 
-        <div class="article-section" id="other-fields">
-          <h2>Other fields</h2>
-
-          <h3>Structural and geotechnical engineering</h3>
-          <p>Data comes before a recommendation. Borings and the measurements taken from them are what the recommendation is answering.</p>
-
-          <h3>Aviation maintenance and bridge inspection</h3>
-          <p>Findings are documented, and the repair is held to a standard. The record and the standard come before the repair.</p>
-
-          <h3>Environmental site assessment</h3>
-          <p>A Phase I review looks at records and the property. It does not sample the ground. Phase II sampling comes only if that review finds a reason to go further.</p>
-
-          <h3>FDA drug approval</h3>
-          <p>A new drug reaches the market after trials, data, and FDA review. The review comes before the drug is sold.</p>
-
-          <h3>Appraisals, home inspections, and termite inspections</h3>
-          <p>A real estate appraisal, a home inspection, and a termite inspection are a licensed process. Each one produces written findings.</p>
-
-          <h3>Financial advice</h3>
-          <p>Careful financial advice starts from the person's situation before a product is named. Not every adviser is held to the same standard.</p>
+        <div class="article-section" id="before-you-build">
+          <h2>Before you <em>build</em></h2>
+          <p>A lot can look flat and ready to build on. A geotechnical investigation looks beneath the surface to understand what will support the house and how the ground may respond to water and the weight of the building. The findings help the design team choose a foundation that suits the site.</p>
+          <p>A more thorough investigation gives the design team a better chance to identify conditions that could cause movement and account for them before construction. By the time a floor starts to slope, many of those decisions are already built into the house.</p>
         </div>
 
-        <div class="article-section" id="common-thread">
-          <h2>The common <em>thread</em></h2>
-          <p>When the cost of being wrong is high, the field builds a mandatory gap between observation and treatment.</p>
-          <p>In most fields where being wrong is expensive, diagnosis comes before treatment.</p>
+        <div class="article-section" id="home-inspection">
+          <h2>What a home inspection puts in <em>writing</em></h2>
+          <p>An inspector might find a water stain on a ceiling. The report can record where it is, whether the area was damp during the inspection, and what the inspector could see above it. If the source is still unclear, that belongs in the report too. The person reading it can see what was found and what still needs to be checked.</p>
         </div>
 
-        <div class="article-section" id="before-major-work">
-          <h2>Back to the <em>clinic</em></h2>
-          <p>A written diagnosis, or an investigation, should come before major work.</p>
+        <div class="article-section" id="what-did-you-find">
+          <h2>What did you <em>find?</em></h2>
+          <p>Before major work on your house, you should be able to read what was found, what the evidence points to, and why the proposed work follows from those findings.</p>
+          <p><strong>"What did you find that makes this the right work for my house?"</strong> That's a fair question to ask before you sign anything. The answer should be in writing.</p>
           <p><a href="/our-approach#investigation" class="body-link">How an investigation works.</a></p>
           <p><a href="/what-to-do" class="body-link">What to do first.</a></p>
         </div>
