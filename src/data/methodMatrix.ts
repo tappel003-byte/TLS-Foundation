@@ -151,7 +151,7 @@ export const cells: MatrixCell[] = [
     situation: 'Valley deposits, shallow water table',
     rating: 'fits',
     sentence:
-      'Helical piers fit the Rio Grande Valley, including a high water table, because they are used often here, and the design still needs soil strength, measured in blow counts, and water depth.',
+      'Helical piers fit valley deposits with a shallow water table because they are used often here, and the design still needs soil strength, measured in blow counts, and water depth.',
     shortLabel: 'Fits · needs blow counts',
     status: 'approved',
   },
@@ -475,7 +475,7 @@ export const cells: MatrixCell[] = [
     situation: 'Valley deposits, shallow water table',
     rating: 'depends',
     sentence:
-      'Foam injection depends on the site in the Rio Grande Valley, including a high water table, because wet or weak soil below can bring the settlement back.',
+      'Foam injection depends on the site in valley deposits with a shallow water table because wet or weak soil below can bring the settlement back.',
     shortLabel: 'Depends · settlement can return',
     status: 'approved',
   },
