@@ -383,10 +383,10 @@ export const cells: MatrixCell[] = [
   {
     method: 'Compaction grouting and mud jacking',
     situation: 'Collapsible soil or fill',
-    rating: 'fits',
+    rating: 'depends',
     sentence:
-      'Compaction grouting and mud jacking fit collapsible soil or fill because they densify loose soil when the depth and the soil are right.',
-    shortLabel: 'Fits · densifies loose soil',
+      'Compaction grouting can be used in collapsible soil or fill because it densifies loose soil, but it needs a competent bearing layer beneath it to rest on.',
+    shortLabel: 'Depends · needs a bearing layer',
     status: 'approved',
   },
   {
