@@ -104,6 +104,53 @@ const questions = [
             <button type="button" class="print-btn" id="print-sheet-btn">Print the one-page sheet</button>
           </div>
 
+          <div class="picker">
+            <div class="picker-fields">
+              <label>
+                <span>Method</span>
+                <select id="picker-method">
+                  <option value=""></option>
+                  {methods.map((method) => <option value={method.id}>{method.name}</option>)}
+                </select>
+              </label>
+              <label>
+                <span>Situation</span>
+                <select id="picker-situation">
+                  <option value=""></option>
+                  {situations.map((situation) => <option value={situation.id}>{situation.label}</option>)}
+                </select>
+              </label>
+            </div>
+            <div class="picker-answers" id="picker-answers">
+              {
+                board.map(({ method, cells }) =>
+                  cells.map((cell, index) => {
+                    const situation = situations[index];
+                    return (
+                      <article
+                        class:list={['picker-cell', cellIsPublic(cell) && `is-${cell.rating}`]}
+                        data-method={method.id}
+                        data-situation={situation.id}
+                        hidden
+                      >
+                        <p class="picker-method-name">{method.name}</p>
+                        <p class="picker-situation-name">{situation.label}</p>
+                        {cellIsPublic(cell) && (
+                          <>
+                            <span class="stamp-mark">{labelMark(cell)}</span>
+                            <span class="stamp-reason">{labelReason(cell)}</span>
+                            <span class="stamp-sentence">{cell.sentence}</span>
+                          </>
+                        )}
+                      </article>
+                    );
+                  })
+                )
+              }
+            </div>
+            <p class="picker-computer">See the full matrix on a computer.</p>
+          </div>
+
           <div class="board-scroll">
             <table class="board">
               <caption class="sr-only">
@@ -227,6 +274,28 @@ const questions = [
   document.getElementById('print-sheet-btn')?.addEventListener('click', () => {
     window.print();
   });
+
+  const methodSelect = document.getElementById('picker-method');
+  const situationSelect = document.getElementById('picker-situation');
+  const answers = document.getElementById('picker-answers');
+  if (methodSelect instanceof HTMLSelectElement && situationSelect instanceof HTMLSelectElement && answers) {
+    const cells = answers.querySelectorAll('.picker-cell');
+    const apply = () => {
+      const method = methodSelect.value;
+      const situation = situationSelect.value;
+      answers.classList.toggle('is-situation', situation !== '' && method === '');
+      answers.classList.toggle('is-method', method !== '' && situation === '');
+      cells.forEach((cell) => {
+        if (!(cell instanceof HTMLElement)) return;
+        const methodOk = method === '' || cell.dataset.method === method;
+        const situationOk = situation === '' || cell.dataset.situation === situation;
+        cell.hidden = (method === '' && situation === '') || !methodOk || !situationOk;
+      });
+    };
+    methodSelect.addEventListener('change', apply);
+    situationSelect.addEventListener('change', apply);
+    document.documentElement.classList.add('picker-ready');
+  }
 </script>
 
 <style>
@@ -371,6 +440,70 @@ const questions = [
     outline-offset: 3px;
   }
 
+  .picker { display: none; }
+  :global(html.picker-ready) .picker { display: block; }
+  .picker-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 48px;
+    margin-top: 32px;
+    max-width: 52rem;
+  }
+  .picker-fields label span {
+    display: block;
+    margin-bottom: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  .picker-fields select {
+    width: 100%;
+    appearance: none;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 20px;
+    line-height: 1.35;
+    color: var(--blue-dark);
+    background-color: transparent;
+    background-image: linear-gradient(45deg, transparent 50%, var(--blue) 50%), linear-gradient(135deg, var(--blue) 50%, transparent 50%);
+    background-position: right 16px center, right 10px center;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    border: none;
+    border-bottom: 1px solid var(--gold);
+    border-radius: 0;
+    padding: 8px 28px 10px 0;
+  }
+  .picker-fields select:focus-visible {
+    outline: 2px solid var(--gold-text);
+    outline-offset: 3px;
+  }
+  .picker-cell {
+    max-width: 40rem;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--stone);
+  }
+  .picker-method-name,
+  .picker-situation-name { display: none; }
+  .picker-answers.is-situation .picker-method-name,
+  .picker-answers.is-method .picker-situation-name {
+    display: block;
+    margin-bottom: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--blue);
+  }
+  .picker-cell .stamp-sentence {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--slate);
+  }
+  .picker-computer { display: none; }
+
   .legend,
   .soils-note,
   .print-hint {
@@ -495,9 +628,12 @@ const questions = [
     line-height: 1.45;
     color: var(--muted);
   }
-  td.is-fits .stamp-mark { color: var(--gold-text); }
-  td.is-depends .stamp-mark { color: var(--blue); }
-  td.is-wrong .stamp-mark { color: var(--slate); }
+  td.is-fits .stamp-mark,
+  .picker-cell.is-fits .stamp-mark { color: var(--gold-text); }
+  td.is-depends .stamp-mark,
+  .picker-cell.is-depends .stamp-mark { color: var(--blue); }
+  td.is-wrong .stamp-mark,
+  .picker-cell.is-wrong .stamp-mark { color: var(--slate); }
 
   .asks {
     margin-top: 24px;
@@ -582,6 +718,19 @@ const questions = [
     .board td {
       width: 200px;
       scroll-snap-align: start;
+    }
+    .picker-fields { grid-template-columns: 1fr; gap: 22px; }
+    .print-btn { display: none; }
+    :global(html.picker-ready) .board-scroll,
+    :global(html.picker-ready) .board-swipe { display: none; }
+    :global(html.picker-ready) .picker-computer {
+      display: block;
+      max-width: 40rem;
+      margin-top: 28px;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--slate);
     }
     .method-cost { display: none; }
     .method-link { font-size: 16px; }
