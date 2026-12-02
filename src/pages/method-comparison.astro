@@ -61,6 +61,27 @@ const questions = [
   'Can my walls and footing take the installation?',
   'Is water still getting in?',
 ];
+
+const ratingRank = { fits: 0, depends: 1, wrong: 2 } as const;
+const ratingText = { fits: 'Fits', depends: 'Depends', wrong: 'Wrong (usually)' } as const;
+
+const pickerCards = board
+  .flatMap(({ method, cells }, methodIndex) =>
+    cells.map((cell, situationIndex) => ({
+      method,
+      situation: situations[situationIndex],
+      cell,
+      methodIndex,
+      situationIndex,
+    })),
+  )
+  .filter(({ cell }) => cellIsPublic(cell))
+  .sort((a, b) => {
+    const byRating = ratingRank[a.cell.rating] - ratingRank[b.cell.rating];
+    if (byRating !== 0) return byRating;
+    if (a.methodIndex !== b.methodIndex) return a.methodIndex - b.methodIndex;
+    return a.situationIndex - b.situationIndex;
+  });
 ---
 
 <Layout
@@ -107,45 +128,36 @@ const questions = [
           <div class="picker">
             <div class="picker-fields">
               <label>
-                <span>Method</span>
-                <select id="picker-method">
-                  <option value=""></option>
-                  {methods.map((method) => <option value={method.id}>{method.name}</option>)}
+                <span>Situation</span>
+                <select id="picker-situation">
+                  <option value="" selected>Pick your situation to see all six methods.</option>
+                  <option value="all">All</option>
+                  {situations.map((situation) => <option value={situation.id}>{situation.label}</option>)}
                 </select>
               </label>
               <label>
-                <span>Situation</span>
-                <select id="picker-situation">
-                  <option value=""></option>
-                  {situations.map((situation) => <option value={situation.id}>{situation.label}</option>)}
+                <span>Method</span>
+                <select id="picker-method">
+                  <option value="all" selected>All</option>
+                  {methods.map((method) => <option value={method.id}>{method.name}</option>)}
                 </select>
               </label>
             </div>
             <div class="picker-answers" id="picker-answers">
               {
-                board.map(({ method, cells }) =>
-                  cells.map((cell, index) => {
-                    const situation = situations[index];
-                    return (
-                      <article
-                        class:list={['picker-cell', cellIsPublic(cell) && `is-${cell.rating}`]}
-                        data-method={method.id}
-                        data-situation={situation.id}
-                        hidden
-                      >
-                        <p class="picker-method-name">{method.name}</p>
-                        <p class="picker-situation-name">{situation.label}</p>
-                        {cellIsPublic(cell) && (
-                          <>
-                            <span class="stamp-mark">{labelMark(cell)}</span>
-                            <span class="stamp-reason">{labelReason(cell)}</span>
-                            <span class="stamp-sentence">{cell.sentence}</span>
-                          </>
-                        )}
-                      </article>
-                    );
-                  })
-                )
+                pickerCards.map(({ method, situation, cell }) => (
+                  <article
+                    class:list={['picker-card', `is-${cell.rating}`]}
+                    data-method={method.id}
+                    data-situation={situation.id}
+                    hidden
+                  >
+                    <h3 class="picker-method-name">{method.name}</h3>
+                    <p class="picker-situation-name">{situation.label}</p>
+                    <p class="picker-rating">{ratingText[cell.rating]}</p>
+                    <p class="picker-sentence">{cell.sentence}</p>
+                  </article>
+                ))
               }
             </div>
             <p class="picker-computer">See the full matrix on a computer.</p>
@@ -279,17 +291,22 @@ const questions = [
   const situationSelect = document.getElementById('picker-situation');
   const answers = document.getElementById('picker-answers');
   if (methodSelect instanceof HTMLSelectElement && situationSelect instanceof HTMLSelectElement && answers) {
-    const cells = answers.querySelectorAll('.picker-cell');
+    const cards = answers.querySelectorAll('.picker-card');
     const apply = () => {
       const method = methodSelect.value;
       const situation = situationSelect.value;
-      answers.classList.toggle('is-situation', situation !== '' && method === '');
-      answers.classList.toggle('is-method', method !== '' && situation === '');
-      cells.forEach((cell) => {
-        if (!(cell instanceof HTMLElement)) return;
-        const methodOk = method === '' || cell.dataset.method === method;
-        const situationOk = situation === '' || cell.dataset.situation === situation;
-        cell.hidden = (method === '' && situation === '') || !methodOk || !situationOk;
+      const methodAll = method === 'all';
+      const situationAll = situation === 'all';
+      const situationChosen = situation !== '';
+      answers.classList.toggle('is-methods', situationChosen && !situationAll && methodAll);
+      answers.classList.toggle('is-situations', situationAll && !methodAll);
+      answers.classList.toggle('is-one', situationChosen && !situationAll && !methodAll);
+      answers.classList.toggle('is-all', situationAll && methodAll);
+      cards.forEach((card) => {
+        if (!(card instanceof HTMLElement)) return;
+        const methodOk = methodAll || card.dataset.method === method;
+        const situationOk = situationAll || card.dataset.situation === situation;
+        card.hidden = !situationChosen || !methodOk || !situationOk;
       });
     };
     methodSelect.addEventListener('change', apply);
@@ -444,10 +461,9 @@ const questions = [
   :global(html.picker-ready) .picker { display: block; }
   .picker-fields {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 48px;
+    gap: 22px;
     margin-top: 32px;
-    max-width: 52rem;
+    max-width: 40rem;
   }
   .picker-fields label span {
     display: block;
@@ -479,25 +495,47 @@ const questions = [
     outline: 2px solid var(--gold-text);
     outline-offset: 3px;
   }
-  .picker-cell {
+  .picker-card {
     max-width: 40rem;
-    margin-top: 28px;
-    padding-top: 20px;
-    border-top: 1px solid var(--stone);
+    margin-top: 16px;
+    padding: 22px 22px 20px;
+    background: var(--sand);
+    border-top: 3px solid var(--stone);
   }
-  .picker-method-name,
-  .picker-situation-name { display: none; }
-  .picker-answers.is-situation .picker-method-name,
-  .picker-answers.is-method .picker-situation-name {
-    display: block;
-    margin-bottom: 8px;
+  .picker-card.is-fits { border-top-color: var(--gold); }
+  .picker-card.is-depends { border-top-color: var(--blue); }
+  .picker-card.is-wrong { border-top-color: var(--slate); }
+  .picker-method-name {
+    margin: 0;
     font-family: 'Playfair Display', serif;
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 500;
-    line-height: 1.2;
+    line-height: 1.15;
     color: var(--blue);
   }
-  .picker-cell .stamp-sentence {
+  .picker-situation-name { display: none; }
+  .picker-answers.is-situations .picker-situation-name,
+  .picker-answers.is-all .picker-situation-name {
+    display: block;
+    margin-top: 6px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.35;
+    color: var(--slate);
+  }
+  .picker-rating {
+    margin-top: 10px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .picker-card.is-fits .picker-rating { color: var(--gold-text); }
+  .picker-card.is-depends .picker-rating { color: var(--blue); }
+  .picker-card.is-wrong .picker-rating { color: var(--slate); }
+  .picker-sentence {
+    margin-top: 8px;
+    font-family: 'Source Serif 4', Georgia, serif;
     font-size: 18px;
     line-height: 1.55;
     color: var(--slate);
@@ -628,12 +666,9 @@ const questions = [
     line-height: 1.45;
     color: var(--muted);
   }
-  td.is-fits .stamp-mark,
-  .picker-cell.is-fits .stamp-mark { color: var(--gold-text); }
-  td.is-depends .stamp-mark,
-  .picker-cell.is-depends .stamp-mark { color: var(--blue); }
-  td.is-wrong .stamp-mark,
-  .picker-cell.is-wrong .stamp-mark { color: var(--slate); }
+  td.is-fits .stamp-mark { color: var(--gold-text); }
+  td.is-depends .stamp-mark { color: var(--blue); }
+  td.is-wrong .stamp-mark { color: var(--slate); }
 
   .asks {
     margin-top: 24px;
@@ -719,7 +754,7 @@ const questions = [
       width: 200px;
       scroll-snap-align: start;
     }
-    .picker-fields { grid-template-columns: 1fr; gap: 22px; }
+    .picker-method-name { font-size: 26px; }
     .print-btn { display: none; }
     :global(html.picker-ready) .board-scroll,
     :global(html.picker-ready) .board-swipe { display: none; }
