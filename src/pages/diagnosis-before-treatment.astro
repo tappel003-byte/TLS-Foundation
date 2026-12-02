@@ -6,7 +6,8 @@ import Layout from '../layouts/Layout.astro';
 import ReferenceNav from '../components/ReferenceNav.astro';
 
 const title = 'Diagnosis Before Treatment | TLS Foundations';
-const description = 'In most fields where being wrong is expensive, diagnosis comes before treatment.';
+const description =
+  'In most fields where being wrong is expensive, diagnosis comes before treatment. A look at how medicine and other high-stakes fields separate looking from treating.';
 const summary =
   'In most fields where being wrong is expensive, diagnosis comes before treatment. Medicine, engineering, environmental review, and home and termite inspections put a written step between looking and treating. A written diagnosis should come before major work on a house.';
 const pageUrl = 'https://www.tlsfoundations.com/diagnosis-before-treatment';
@@ -54,38 +55,46 @@ const schema = [
 
     <div class="article-outer">
       <article class="article-body">
-        <p class="article-lede">In most fields where being wrong is expensive, diagnosis comes before treatment.</p>
+        <p class="article-lede">A person walks into a clinic with a headache and is immediately quoted for brain surgery, with a same-day discount, before any history, exam, or imaging.</p>
+        <p class="after-lede">What if this were normal in medicine? What if every high-stakes diagnostic field worked this way?</p>
 
-        <div class="article-section" id="thought-experiment">
-          <h2>A thought <em>experiment</em></h2>
-          <p>A person walks into a clinic with a headache and is quoted for brain surgery, with a same-day discount, before any history, exam, or imaging.</p>
-          <p>What if that were normal? What if every high-stakes field worked this way?</p>
+        <div class="article-section" id="medicine">
+          <h2>How medicine <em>works</em></h2>
+          <p>A patient is triaged, vitals are taken, and a history is gathered.</p>
+          <p>The diagnosis can then lead anywhere: diet and exercise, the finding that it is something else, a plan to watch it and come back, or surgery. The exam decides. It does not work the other way around.</p>
         </div>
 
         <div class="article-section" id="other-fields">
-          <h2>How other fields <em>handle it</em></h2>
+          <h2>Other fields</h2>
 
-          <h3>Medicine</h3>
-          <p>Surgery is not the first step. A clinician takes a history and does an exam. Imaging and lab work come before an operation.</p>
+          <h3>Structural and geotechnical engineering</h3>
+          <p>Data comes before a recommendation. Borings and the measurements taken from them are what the recommendation is answering.</p>
 
-          <h3>Geotechnical and structural engineering</h3>
-          <p>Borings, and the data from them, come before a recommendation. The recommendation answers that data.</p>
+          <h3>Aviation maintenance and bridge inspection</h3>
+          <p>Findings are documented, and the repair is held to a standard. The record and the standard come before the repair.</p>
 
           <h3>Environmental site assessment</h3>
-          <p>A Phase I review looks at records and the property. It does not sample the ground. Phase II sampling comes only if that review finds a reason to look further.</p>
+          <p>A Phase I review looks at records and the property. It does not sample the ground. Phase II sampling comes only if that review finds a reason to go further.</p>
 
-          <h3>Home and termite inspections</h3>
-          <p>A home inspection and a termite inspection are a licensed process. Each one ends in written findings of what was found.</p>
+          <h3>FDA drug approval</h3>
+          <p>A new drug reaches the market after trials, data, and FDA review. The review comes before the drug is sold.</p>
+
+          <h3>Appraisals, home inspections, and termite inspections</h3>
+          <p>A real estate appraisal, a home inspection, and a termite inspection are a licensed process. Each one produces written findings.</p>
+
+          <h3>Financial advice</h3>
+          <p>Careful financial advice starts from the person's situation before a product is named. Not every adviser is held to the same standard.</p>
         </div>
 
         <div class="article-section" id="common-thread">
           <h2>The common <em>thread</em></h2>
-          <p>When the cost of being wrong is high, the field builds a mandatory gap between observation and treatment. Looking is not the same step as treating. The written findings sit between them.</p>
+          <p>When the cost of being wrong is high, the field builds a mandatory gap between observation and treatment.</p>
+          <p>In most fields where being wrong is expensive, diagnosis comes before treatment.</p>
         </div>
 
-        <div class="article-section" id="the-house">
-          <h2>On a <em>house</em></h2>
-          <p>A written diagnosis should come before major work on a house.</p>
+        <div class="article-section" id="before-major-work">
+          <h2>Back to the <em>clinic</em></h2>
+          <p>A written diagnosis, or an investigation, should come before major work.</p>
           <p><a href="/our-approach#investigation" class="body-link">How an investigation works.</a></p>
           <p><a href="/what-to-do" class="body-link">What to do first.</a></p>
         </div>
@@ -174,11 +183,15 @@ const schema = [
     max-width: var(--article-max);
     margin: 0 auto;
   }
-  .article-lede {
+  .article-lede,
+  .after-lede {
     font-size: 20px;
     font-weight: 300;
     line-height: 1.85;
     color: var(--tls-slate);
+  }
+  .article-lede { margin-bottom: 20px; }
+  .after-lede {
     margin-bottom: 48px;
     padding-bottom: 48px;
     border-bottom: 1px solid var(--tls-stone);
