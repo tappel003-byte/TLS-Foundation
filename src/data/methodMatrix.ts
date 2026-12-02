@@ -1,9 +1,8 @@
 /**
  * One matrix for /method-comparison and its one-page print sheet.
  *
- * `showDrafts` stays false until Tim reviews the cells marked draft.
- * While it is false, a draft cell renders only `draftLine` and does not
- * show a Fits / Depends / Wrong rating. Flip the flag after review.
+ * Tim approved every cell. `showDrafts` stays false so a future draft
+ * stays unpublished. Published sentences are his wording.
  */
 export const showDrafts = false;
 
@@ -87,7 +86,7 @@ export const situations: SituationEntry[] = [
   { id: 'rock', label: 'Rock, cobbles, caliche', href: '/rio-rancho-nm#geology' },
   { id: 'clay', label: 'Expansive clay', href: '/expansive-soil' },
   { id: 'collapsible', label: 'Collapsible soil or fill', href: '/collapsible-soil' },
-  { id: 'valley', label: 'Rio Grande Valley, high water table', href: '/albuquerque-nm#north-valley' },
+  { id: 'valley', label: 'Valley deposits, shallow water table', href: '/albuquerque-nm#north-valley' },
   { id: 'slab', label: 'Sunken slab or walk', href: '/foam-injection-deep-dive' },
   { id: 'access', label: 'Tight access' },
 ];
@@ -98,9 +97,9 @@ export const cells: MatrixCell[] = [
     situation: 'Adobe',
     rating: 'depends',
     sentence:
-      'Helical piers depend on the site for adobe because they need no building weight, but the footing must be able to hold a bracket.',
-    shortLabel: 'Depends · footing must hold',
-    status: 'draft',
+      'Helical piers on adobe depend on the footing: a concrete footing can hold a bracket, and a mud or rubble foundation usually needs a member to spread the load.',
+    shortLabel: 'Depends · footing can hold',
+    status: 'approved',
   },
   {
     method: 'Helical piers',
@@ -116,9 +115,9 @@ export const cells: MatrixCell[] = [
     situation: 'Heavy or commercial',
     rating: 'depends',
     sentence:
-      'Helical piers depend on the site for a heavy or commercial building because pier size and count are designed to the load.',
-    shortLabel: 'Depends · sized to the load',
-    status: 'draft',
+      'Helical piers on a heavy or commercial building depend on pier size and count, because the loads differ, and a third-party engineer designs the piers, the grade beam, and the reinforcing for those loads.',
+    shortLabel: 'Depends · sized by an engineer',
+    status: 'approved',
   },
   {
     method: 'Helical piers',
@@ -149,7 +148,7 @@ export const cells: MatrixCell[] = [
   },
   {
     method: 'Helical piers',
-    situation: 'Rio Grande Valley, high water table',
+    situation: 'Valley deposits, shallow water table',
     rating: 'fits',
     sentence:
       'Helical piers fit the Rio Grande Valley, including a high water table, because they are used often here, and the design still needs soil strength, measured in blow counts, and water depth.',
@@ -159,20 +158,20 @@ export const cells: MatrixCell[] = [
   {
     method: 'Helical piers',
     situation: 'Sunken slab or walk',
-    rating: 'wrong',
+    rating: 'depends',
     sentence:
-      'Helical piers are usually the wrong tool for a sunken slab or walk because they hold up footings and are not the tool for a walk or a driveway.',
-    shortLabel: 'Wrong · holds footings only',
-    status: 'draft',
+      'Helical piers are not the usual tool for a sidewalk or slab, but they are used when the soil is bad enough and the walk cannot be allowed to move.',
+    shortLabel: 'Depends · when the walk cannot move',
+    status: 'approved',
   },
   {
     method: 'Helical piers',
     situation: 'Tight access',
     rating: 'depends',
     sentence:
-      'Helical piers depend on the site in tight access because hand-held equipment is an option, and it still depends on the load and the depth.',
-    shortLabel: 'Depends · load and depth',
-    status: 'draft',
+      'Helical piers in tight access can be hand-driven, and that costs more. Depth is less of the issue.',
+    shortLabel: 'Depends · hand-driven costs more',
+    status: 'approved',
   },
   {
     method: 'Push (resistance) piers',
@@ -230,12 +229,12 @@ export const cells: MatrixCell[] = [
   },
   {
     method: 'Push (resistance) piers',
-    situation: 'Rio Grande Valley, high water table',
+    situation: 'Valley deposits, shallow water table',
     rating: 'depends',
     sentence:
-      'Push (resistance) piers depend on the site in the Rio Grande Valley, including a high water table, because they need enough building weight to use them.',
-    shortLabel: 'Depends · valley needs weight',
-    status: 'draft',
+      'Push piers in valley deposits with a shallow water table need enough building weight, and in New Mexico they are rarely the right tool. A method that is common where the bad soil is shallower often does not fit here.',
+    shortLabel: 'Depends · rarely the right tool',
+    status: 'approved',
   },
   {
     method: 'Push (resistance) piers',
@@ -249,20 +248,20 @@ export const cells: MatrixCell[] = [
   {
     method: 'Push (resistance) piers',
     situation: 'Tight access',
-    rating: 'depends',
+    rating: 'fits',
     sentence:
-      'Push (resistance) piers depend on the site in tight access because the footing still has to be dug out and reached.',
-    shortLabel: 'Depends · footing dug out',
-    status: 'draft',
+      'Push piers in tight access need the least equipment, and you still have to reach the bottom of the footing, same as with helicals. They are still not always the right repair.',
+    shortLabel: 'Fits · least equipment',
+    status: 'approved',
   },
   {
     method: 'Micropiles',
     situation: 'Adobe',
-    rating: 'depends',
+    rating: 'fits',
     sentence:
-      'Micropiles depend on the site for adobe because they do not push against the wall, but they still need a sound connection.',
-    shortLabel: 'Depends · needs a connection',
-    status: 'draft',
+      'Micropiles are drilled on their own, so an adobe wall, a wood-frame wall, or rammed earth does not change the method. Load and soil still decide the design.',
+    shortLabel: 'Fits · drilled on their own',
+    status: 'approved',
   },
   {
     method: 'Micropiles',
@@ -311,21 +310,21 @@ export const cells: MatrixCell[] = [
   },
   {
     method: 'Micropiles',
-    situation: 'Rio Grande Valley, high water table',
+    situation: 'Valley deposits, shallow water table',
     rating: 'depends',
     sentence:
-      'Micropiles depend on the site in the Rio Grande Valley, including a high water table, because wet or layered ground makes drilling harder and costlier.',
-    shortLabel: 'Depends · drilling costs more',
-    status: 'draft',
+      'Micropiles can be used on any structure in any soil, including a shallow water table, but the type of micropile has to fit the soil and the conditions.',
+    shortLabel: 'Depends · type must fit the soil',
+    status: 'approved',
   },
   {
     method: 'Micropiles',
     situation: 'Sunken slab or walk',
-    rating: 'wrong',
+    rating: 'depends',
     sentence:
-      'Micropiles are usually the wrong tool for a sunken slab or walk because they are not the tool for a walk or a driveway.',
-    shortLabel: 'Wrong · not a slab tool',
-    status: 'draft',
+      'Micropiles can hold a sidewalk or slab that cannot move, and there is usually a less expensive option.',
+    shortLabel: 'Depends · usually a cheaper option',
+    status: 'approved',
   },
   {
     method: 'Micropiles',
@@ -339,11 +338,11 @@ export const cells: MatrixCell[] = [
   {
     method: 'Compaction grouting and mud jacking',
     situation: 'Adobe',
-    rating: 'depends',
+    rating: 'fits',
     sentence:
-      'Compaction grouting and mud jacking depend on the site for adobe because pressure and ground lift must be tightly controlled near brittle walls.',
-    shortLabel: 'Depends · control the pressure',
-    status: 'draft',
+      'Compaction grouting and mud jacking on adobe are fine, and on a rubble or rock foundation compaction grouting is often the right repair because it changes the soil and needs no structural connection.',
+    shortLabel: 'Fits · often the right repair',
+    status: 'approved',
   },
   {
     method: 'Compaction grouting and mud jacking',
@@ -368,18 +367,18 @@ export const cells: MatrixCell[] = [
     situation: 'Rock, cobbles, caliche',
     rating: 'wrong',
     sentence:
-      'Compaction grouting and mud jacking are usually the wrong tool in rock, cobbles, or caliche because there is little to densify in rock or hardpan.',
-    shortLabel: 'Wrong · little to densify',
-    status: 'draft',
+      'Compaction grouting in rock, cobbles, or caliche has little soil to densify, and once the ground is more than medium dense it is hard to get grout in to improve it.',
+    shortLabel: 'Wrong · little soil to densify',
+    status: 'approved',
   },
   {
     method: 'Compaction grouting and mud jacking',
     situation: 'Expansive clay',
-    rating: 'wrong',
+    rating: 'depends',
     sentence:
-      'Compaction grouting and mud jacking are usually the wrong tool in expansive clay because packing soil tighter does not stop clay from swelling.',
-    shortLabel: 'Wrong · clay still swells',
-    status: 'draft',
+      'Compaction grouting in expansive clay can be done, but only when you know whether the clay is swelling or shrinking and why you are grouting. That call belongs with a geotechnical engineer, not a contractor proposing it out of the blue.',
+    shortLabel: 'Depends · know swell or shrink',
+    status: 'approved',
   },
   {
     method: 'Compaction grouting and mud jacking',
@@ -392,12 +391,12 @@ export const cells: MatrixCell[] = [
   },
   {
     method: 'Compaction grouting and mud jacking',
-    situation: 'Rio Grande Valley, high water table',
-    rating: 'depends',
+    situation: 'Valley deposits, shallow water table',
+    rating: 'wrong',
     sentence:
-      'Compaction grouting and mud jacking depend on the site in the Rio Grande Valley, including a high water table, because saturated fine soil may not densify, and water depth matters.',
-    shortLabel: 'Depends · may not densify',
-    status: 'draft',
+      'Compaction grouting where the water table is shallow is rarely the right repair. The grout adds weight to soil that can already lose bearing because of the water.',
+    shortLabel: 'Wrong · shallow water',
+    status: 'approved',
   },
   {
     method: 'Compaction grouting and mud jacking',
@@ -411,20 +410,20 @@ export const cells: MatrixCell[] = [
   {
     method: 'Compaction grouting and mud jacking',
     situation: 'Tight access',
-    rating: 'depends',
+    rating: 'fits',
     sentence:
-      'Compaction grouting and mud jacking depend on the site in tight access because the holes are small, but the pump and hose must reach.',
-    shortLabel: 'Depends · hose must reach',
-    status: 'draft',
+      'Compaction grouting is a good fit in tight access. It needs little room, the hoses are not a problem, and there is little overhead restraint.',
+    shortLabel: 'Fits · little room needed',
+    status: 'approved',
   },
   {
     method: 'Foam injection',
     situation: 'Adobe',
-    rating: 'wrong',
+    rating: 'depends',
     sentence:
-      'Foam injection is usually the wrong tool for adobe because it is not a way to support heavy earthen walls.',
-    shortLabel: 'Wrong · not for earthen walls',
-    status: 'draft',
+      'Foam injection on adobe can be used as a soil improvement, and it only works in the right soils and the right conditions.',
+    shortLabel: 'Depends · right soils only',
+    status: 'approved',
   },
   {
     method: 'Foam injection',
@@ -449,18 +448,18 @@ export const cells: MatrixCell[] = [
     situation: 'Rock, cobbles, caliche',
     rating: 'depends',
     sentence:
-      'Foam injection depends on the site in rock, cobbles, or caliche because it fills voids under concrete and does not fix deeper movement.',
-    shortLabel: 'Depends · voids in concrete',
-    status: 'draft',
+      'Foam injection in rock, cobbles, or caliche is the same idea as compaction grouting, except foam can be designed to fill fissures and fractures. A geotechnical engineer specifies it, because you have to know how and why you are improving the soil.',
+    shortLabel: 'Depends · engineer specifies it',
+    status: 'approved',
   },
   {
     method: 'Foam injection',
     situation: 'Expansive clay',
-    rating: 'wrong',
+    rating: 'depends',
     sentence:
-      'Foam injection is usually the wrong tool in expansive clay because it does not change the moisture that drives swelling.',
-    shortLabel: 'Wrong · moisture still drives it',
-    status: 'draft',
+      'Foam injection in expansive clay can be done, but only when you know whether the clay is swelling or shrinking and why you are injecting. A geotechnical engineer specifies it. A contractor does not propose it out of the blue.',
+    shortLabel: 'Depends · engineer specifies clay',
+    status: 'approved',
   },
   {
     method: 'Foam injection',
@@ -473,7 +472,7 @@ export const cells: MatrixCell[] = [
   },
   {
     method: 'Foam injection',
-    situation: 'Rio Grande Valley, high water table',
+    situation: 'Valley deposits, shallow water table',
     rating: 'depends',
     sentence:
       'Foam injection depends on the site in the Rio Grande Valley, including a high water table, because wet or weak soil below can bring the settlement back.',
@@ -494,9 +493,9 @@ export const cells: MatrixCell[] = [
     situation: 'Tight access',
     rating: 'fits',
     sentence:
-      'Foam injection fits tight access because the holes are small and the equipment is light.',
-    shortLabel: 'Fits · small light equipment',
-    status: 'draft',
+      'Foam injection in tight access uses small holes and light equipment, and the soil still decides whether it is the right repair.',
+    shortLabel: 'Fits · small holes',
+    status: 'approved',
   },
   {
     method: 'Drainage and grading',
@@ -521,18 +520,18 @@ export const cells: MatrixCell[] = [
     situation: 'Heavy or commercial',
     rating: 'fits',
     sentence:
-      'Drainage and grading fit a heavy or commercial building because they are often the right first step when water is the cause.',
-    shortLabel: 'Fits · when water is the cause',
-    status: 'draft',
+      'Drainage and grading on a heavy or commercial building are often the right first step when water is the cause.',
+    shortLabel: 'Fits · first step when water',
+    status: 'approved',
   },
   {
     method: 'Drainage and grading',
     situation: 'Rock, cobbles, caliche',
     rating: 'depends',
     sentence:
-      'Drainage and grading depend on the site in rock, cobbles, or caliche because they help only if water is driving the movement.',
-    shortLabel: 'Depends · only if water moves it',
-    status: 'draft',
+      'Drainage and grading in rock, cobbles, or caliche help only when water is what is moving the building.',
+    shortLabel: 'Depends · only when water moves it',
+    status: 'approved',
   },
   {
     method: 'Drainage and grading',
@@ -554,38 +553,32 @@ export const cells: MatrixCell[] = [
   },
   {
     method: 'Drainage and grading',
-    situation: 'Rio Grande Valley, high water table',
-    rating: 'depends',
+    situation: 'Valley deposits, shallow water table',
+    rating: 'fits',
     sentence:
-      'Drainage and grading depend on the site in the Rio Grande Valley, including a high water table, because they handle surface water and do not lower a high water table.',
-    shortLabel: 'Depends · surface water only',
-    status: 'draft',
+      'Drainage and grading are always a good idea where valley deposits have a shallow water table. They move surface water. They do not lower the water table.',
+    shortLabel: 'Fits · surface water only',
+    status: 'approved',
   },
   {
     method: 'Drainage and grading',
     situation: 'Sunken slab or walk',
     rating: 'depends',
     sentence:
-      'Drainage and grading depend on the site for a sunken slab or walk because they can stop the cause and do not lift the slab.',
-    shortLabel: 'Depends · does not lift it',
-    status: 'draft',
+      'Drainage and grading under a sunken slab or walk can stop the cause, and they do not lift the slab.',
+    shortLabel: 'Depends · does not lift the slab',
+    status: 'approved',
   },
   {
     method: 'Drainage and grading',
     situation: 'Tight access',
     rating: 'fits',
     sentence:
-      'Drainage and grading fit tight access because no structural equipment is needed.',
-    shortLabel: 'Fits · no structural gear',
-    status: 'draft',
+      'Drainage and grading in tight access need no structural equipment.',
+    shortLabel: 'Fits · no structural equipment',
+    status: 'approved',
   },
 ];
-
-const ratingWords: Record<Rating, string[]> = {
-  fits: ['fit', 'fits'],
-  depends: ['depend', 'depends'],
-  wrong: ['wrong'],
-};
 
 for (const method of methods) {
   for (const situation of situations) {
@@ -602,8 +595,8 @@ if (cells.length !== methods.length * situations.length) {
 
 const drafts = cells.filter((cell) => cell.status === 'draft');
 const approved = cells.filter((cell) => cell.status === 'approved');
-if (drafts.length !== 23 || approved.length !== 31) {
-  throw new Error(`method matrix: expected 23 draft and 31 approved, found ${drafts.length} draft and ${approved.length} approved`);
+if (drafts.length !== 0 || approved.length !== 54) {
+  throw new Error(`method matrix: expected 0 draft and 54 approved, found ${drafts.length} draft and ${approved.length} approved`);
 }
 
 const shortLabels = new Set<string>();
@@ -615,19 +608,11 @@ for (const cell of cells) {
   if (!cell.shortLabel.includes(' · ')) {
     throw new Error(`method matrix: short label missing a rating mark: ${cell.method} / ${cell.situation}`);
   }
-  if ((cell.sentence.match(/\./g) || []).length !== 1 || !cell.sentence.endsWith('.')) {
-    throw new Error(`method matrix: sentence must be one sentence: ${cell.sentence}`);
+  if (!cell.sentence.endsWith('.')) {
+    throw new Error(`method matrix: sentence must end with a period: ${cell.sentence}`);
   }
   if (cell.sentence === draftLine) {
     throw new Error('method matrix: a stored sentence collides with the draft line');
-  }
-  const words = ratingWords[cell.rating];
-  const lower = cell.sentence.toLowerCase();
-  if (!words.some((word) => lower.includes(word))) {
-    throw new Error(`method matrix: sentence missing its rating: ${cell.sentence}`);
-  }
-  if (!lower.includes(cell.method.toLowerCase())) {
-    throw new Error(`method matrix: sentence missing the method: ${cell.sentence}`);
   }
 }
 
