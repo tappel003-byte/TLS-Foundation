@@ -9,13 +9,10 @@ import {
   board,
   bySituation,
   cellIsPublic,
-  draftLine,
   labelMark,
   labelReason,
   methods,
   situations,
-  visibleLabel,
-  visibleSentence,
 } from '../data/methodMatrix';
 
 const title = 'Which Method Fits Your House? | TLS Foundations';
@@ -56,12 +53,6 @@ const schema = [
       },
     ],
   },
-];
-
-const facts = [
-  'Helical piers are the workhorse for New Mexico soils.',
-  'Building weight decides whether push piers can be used at all.',
-  'Where a micropile is needed, a push pier or helical pier cannot be installed.',
 ];
 
 const questions = [
@@ -113,13 +104,13 @@ const questions = [
             <button type="button" class="print-btn" id="print-sheet-btn">Print the one-page sheet</button>
           </div>
           <p class="legend">
-            Fits, Depends, and Wrong are published ratings. A cell that says “Depends on your site. Call us.” has no rating.
+            Fits, Depends, and Wrong are published ratings. A blank cell has no rating.
           </p>
 
           <div class="board-scroll">
             <table class="board">
               <caption class="sr-only">
-                Six foundation repair methods against nine situations. Published cells show a short rating. Unpublished cells say “{draftLine}” and do not show a rating.
+                Six foundation repair methods against nine situations. A published cell states the rating and one sentence. A blank cell has no rating.
               </caption>
               <thead>
                 <tr>
@@ -147,14 +138,13 @@ const questions = [
                       </th>
                       {
                         cells.map((cell) => (
-                          <td class:list={['stamp', cellIsPublic(cell) ? `is-${cell.rating}` : 'is-unpublished']}>
-                            {cellIsPublic(cell) ? (
+                          <td class:list={[cellIsPublic(cell) && `is-${cell.rating}`]}>
+                            {cellIsPublic(cell) && (
                               <>
                                 <span class="stamp-mark">{labelMark(cell)}</span>
                                 <span class="stamp-reason">{labelReason(cell)}</span>
+                                <span class="stamp-sentence">{cell.sentence}</span>
                               </>
-                            ) : (
-                              draftLine
                             )}
                           </td>
                         ))
@@ -169,37 +159,10 @@ const questions = [
           <p class="soils-note">
             A chart cannot see your soil. In some areas we know the ground well enough to go straight to the repair. In others we need soils information first.
           </p>
+          <p class="not-repair">
+            <a href="/monitoring-deep-dive">Monitoring</a> and <a href="/custom-solutions-deep-dive">custom solutions</a> are two answers that are not repairs: monitoring watches movement before a repair is chosen, and a custom solution is for a house that does not fit one of the six methods.
+          </p>
           <p class="print-hint">The print sheet is one US Letter page, landscape. Use the button, or your browser’s print command.</p>
-        </section>
-
-        <section class="block sentences" aria-labelledby="read-heading">
-          <h2 id="read-heading">Each rating, in one sentence.</h2>
-          {
-            bySituation.map(({ situation, entries }) => (
-              <div class="sit" id={situation.id}>
-                <h3>
-                  {situation.href ? <a href={situation.href}>{situation.label}</a> : situation.label}
-                </h3>
-                <ul>
-                  {
-                    entries.map(({ method, cell }) => (
-                      <li>
-                        <a href={method.href}>{method.name}</a>
-                        <span>{visibleSentence(cell)}</span>
-                      </li>
-                    ))
-                  }
-                </ul>
-              </div>
-            ))
-          }
-        </section>
-
-        <section class="block" aria-labelledby="facts-heading">
-          <h2 id="facts-heading">Three facts.</h2>
-          <ul class="plain">
-            {facts.map((fact) => <li>{fact}</li>)}
-          </ul>
         </section>
 
         <section class="block" aria-labelledby="ask-heading">
@@ -207,27 +170,6 @@ const questions = [
           <ol class="asks">
             {questions.map((question) => <li>{question}</li>)}
           </ol>
-        </section>
-
-        <section class="block" aria-labelledby="other-heading">
-          <h2 id="other-heading">Two answers that are not repairs.</h2>
-          <p class="prose">
-            <a href="/monitoring-deep-dive">Monitoring</a> and <a href="/custom-solutions-deep-dive">custom solutions</a> are answers that are not repairs. Monitoring watches movement before a repair is chosen. A custom solution is for a house that does not fit one of the six methods.
-          </p>
-        </section>
-
-        <section class="closer" aria-labelledby="closer-heading">
-          <h2 id="closer-heading">Call or text.</h2>
-          <p class="closer-phone">
-            <a href="tel:5059914180">Call</a>
-            {' or '}
-            <a href="sms:5059914180">text</a>
-            {' '}
-            <a class="phone-num" href="tel:5059914180">(505) 991-4180</a>
-          </p>
-          <p class="closer-back">
-            <a href="/foundation-repair-methods">Foundation repair methods</a>
-          </p>
         </section>
       </div>
       <ReferenceNav />
@@ -254,7 +196,7 @@ const questions = [
                 <th>{situation.label}</th>
                 {
                   entries.map(({ cell }) => (
-                    <td class:list={[cellIsPublic(cell) ? `is-${cell.rating}` : 'is-unpublished']}>{visibleLabel(cell)}</td>
+                    <td class:list={[cellIsPublic(cell) && `is-${cell.rating}`]}>{cellIsPublic(cell) ? cell.shortLabel : ''}</td>
                   ))
                 }
               </tr>
@@ -266,7 +208,7 @@ const questions = [
         A chart cannot see your soil. In some areas we know the ground well enough to go straight to the repair. In others we need soils information first.
       </p>
       <p class="print-legend">
-        Fits, Depends, and Wrong are published ratings. “{draftLine}” is not a rating. Drainage and grading is often the least expensive overall. tlsfoundations.com/method-comparison
+        Fits, Depends, and Wrong are published ratings. A blank cell has no rating. Drainage and grading is often the least expensive overall. tlsfoundations.com/method-comparison
       </p>
     </section>
   </div>
@@ -366,8 +308,7 @@ const questions = [
 
   .block { margin-top: 88px; }
 
-  .block h2,
-  .closer h2 {
+  .block h2 {
     font-family: 'Playfair Display', serif;
     font-size: clamp(28px, 3vw, 40px);
     font-weight: 500;
@@ -442,8 +383,9 @@ const questions = [
   }
   .board {
     width: 100%;
-    min-width: 980px;
+    min-width: 1680px;
     border-collapse: collapse;
+    table-layout: fixed;
   }
   .board th,
   .board td {
@@ -496,7 +438,6 @@ const questions = [
     font-weight: 600;
   }
 
-  .stamp { background: transparent; }
   .stamp-mark {
     display: block;
     font-family: 'Source Serif 4', Georgia, serif;
@@ -511,88 +452,41 @@ const questions = [
     line-height: 1.35;
     color: var(--slate);
   }
-  .stamp.is-fits .stamp-mark { color: var(--gold-text); }
-  .stamp.is-depends .stamp-mark { color: var(--blue); }
-  .stamp.is-wrong .stamp-mark { color: var(--slate); }
-  .stamp.is-unpublished {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 15px;
-    line-height: 1.4;
-    color: var(--slate);
-  }
-
-  .sentences h3 {
-    margin: 48px 0 16px;
-    font-family: 'Playfair Display', serif;
-    font-size: 26px;
-    font-weight: 500;
-    font-style: italic;
-    line-height: 1.25;
-    color: var(--blue);
-  }
-  .sentences h3 a { text-decoration: none; }
-  .sentences h3 a:hover { text-decoration: underline; }
-  .sentences ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    max-width: 40rem;
-  }
-  .sentences li {
-    margin: 0 0 22px;
-  }
-  .sentences li a {
+  .stamp-sentence {
     display: block;
-    margin-bottom: 4px;
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    line-height: 1.3;
-    text-decoration: none;
-  }
-  .sentences li a:hover { text-decoration: underline; }
-  .sentences li span {
-    display: block;
+    margin-top: 8px;
     font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 18px;
-    line-height: 1.7;
-    color: var(--slate);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--muted);
   }
+  td.is-fits .stamp-mark { color: var(--gold-text); }
+  td.is-depends .stamp-mark { color: var(--blue); }
+  td.is-wrong .stamp-mark { color: var(--slate); }
 
-  .plain,
   .asks {
     margin-top: 24px;
-    padding: 0;
+    padding: 0 0 0 1.25rem;
     max-width: 40rem;
   }
-  .plain {
-    list-style: none;
-  }
-  .plain li,
   .asks li {
     margin-bottom: 18px;
+    padding-left: 0.35rem;
     font-family: 'Source Serif 4', Georgia, serif;
     font-size: 18px;
     line-height: 1.7;
     color: var(--slate);
   }
-  .asks {
-    padding-left: 1.25rem;
-  }
-  .asks li { padding-left: 0.35rem; }
   .asks li::marker { color: var(--blue); }
 
-  .closer { margin-top: 88px; }
-  .closer-phone,
-  .closer-back {
-    margin-top: 16px;
+  .not-repair {
+    max-width: 40rem;
+    margin-top: 28px;
     font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 22px;
-    line-height: 1.5;
+    font-size: 18px;
+    line-height: 1.7;
     color: var(--slate);
-  }
-  .phone-num {
-    font-family: 'Source Serif 4', Georgia, serif;
-    white-space: nowrap;
   }
 
   .sr-only {
@@ -610,6 +504,14 @@ const questions = [
   .mc-print { display: none; }
 
   @media (max-width: 1180px) {
+    .board-scroll {
+      overflow: auto;
+      max-height: 70vh;
+    }
+    .board thead th,
+    .board .method-head {
+      background: var(--cream);
+    }
     .board-swipe {
       display: block;
       margin-top: 10px;
@@ -631,8 +533,31 @@ const questions = [
     }
     .method-names a { font-size: 32px; }
     .block { margin-top: 64px; }
-    .closer-phone,
-    .closer-back { font-size: 20px; }
+    .board-scroll {
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 108px;
+    }
+    .board {
+      width: calc(108px + 9 * 236px);
+      min-width: calc(108px + 9 * 236px);
+    }
+    .board .method-head {
+      width: 108px;
+      min-width: 108px;
+      max-width: 108px;
+    }
+    .board thead th:not(.method-head),
+    .board td {
+      width: 236px;
+      scroll-snap-align: start;
+    }
+    .method-cost { display: none; }
+    .method-link { font-size: 16px; }
+    .stamp-sentence {
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--slate);
+    }
   }
 
   @media print {
