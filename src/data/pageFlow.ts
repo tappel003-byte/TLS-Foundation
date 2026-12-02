@@ -58,6 +58,7 @@ export const pageFlow: { path: string; name: string }[] = [
   { path: '/eastern-new-mexico', name: 'Eastern NM' },
   { path: '/southern-new-mexico', name: 'Southern NM' },
   { path: '/what-to-do', name: 'What to Do First' }, // Reference
+  { path: '/diagnosis-before-treatment', name: 'Diagnosis Before Treatment' },
   { path: '/glossary', name: 'Glossary' },
   { path: '/expansive-soil', name: 'Expansive Soil' },
   { path: '/collapsible-soil', name: 'Collapsible Soil' },
