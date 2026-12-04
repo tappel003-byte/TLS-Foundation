@@ -161,10 +161,9 @@ const websiteSchema = {
       Google Analytics 4 -- the layer Cloudflare Web Analytics doesn't
       cover: custom events (which region or foundation type someone picks,
       print-button clicks, checkbox interactions), not just page views.
-      Get the Measurement ID from analytics.google.com -> Admin -> Data
-      Streams -> (this site's web stream) -> it's the "G-XXXXXXX" id at
-      the top. Swap it in both places below (script src and the gtag
-      config call).
+      Measurement ID is TLS Foundations' own GA4 property (account "My
+      Foundation Repair Consultant", property 524167302), live as of
+      Dec 2026 -- not Sandia GEO's.
 
       Worth knowing going in: unlike Cloudflare's beacon, GA4 does use
       cookies and cross-session identifiers, which is a different privacy
@@ -174,20 +173,13 @@ const websiteSchema = {
       site, but it's a real tradeoff worth being aware you're making, not
       something to just not think about.
     -->
-    <!--
-      Left disabled for now -- per Tim, Cloudflare Web Analytics only at
-      launch. A live script tag pointed at a fake G-XXXXXXX id does
-      nothing but make a failed request, so this stays commented out
-      until there's a real Measurement ID to put in both places below.
-
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-REPLACE_WITH_GA4_ID"></script>
-      <script is:inline>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-REPLACE_WITH_GA4_ID');
-      </script>
-    -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FDRF8TTMVJ"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-FDRF8TTMVJ');
+    </script>
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
