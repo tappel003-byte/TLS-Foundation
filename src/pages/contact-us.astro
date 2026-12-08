@@ -174,6 +174,15 @@ const schema = [
             <textarea id="cf-message" name="message" rows="5" required></textarea>
           </div>
 
+          <!--
+            Web3Forms' free, zero-config hCaptcha -- no account/site key of
+            ours needed, their shared script handles it. Only blocks
+            anything once "hcaptcha" is turned on as the Block Spam option
+            in the Web3Forms dashboard for this access key; the widget
+            alone is inert until that's flipped on.
+          -->
+          <div class="h-captcha" data-captcha="true"></div>
+
           <button type="submit" class="form-submit">Send</button>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -223,6 +232,8 @@ const schema = [
     }
   });
 </script>
+
+<script src="https://web3forms.com/client/script.js" async defer></script>
 
 <style>
   * {

@@ -224,6 +224,14 @@ const WORSENING = ['Yes', 'No', 'Not sure'];
             <dl id="spReviewContact" class="sp-review-dl"></dl>
           </div>
 
+          <!--
+            Web3Forms' free, zero-config hCaptcha -- see contact-us.astro's
+            matching comment. Same access key as that form, so once
+            "hcaptcha" is turned on as the Block Spam option for this key,
+            both forms need the widget or this one starts failing too.
+          -->
+          <div class="h-captcha" data-captcha="true"></div>
+
           <div class="sp-send-status" id="spSendStatus" role="status"></div>
           <button type="button" class="sp-btn sp-btn-primary sp-btn-lg" id="spSendBtn">Send to TLS Foundations</button>
           <p class="sp-fine sp-center">Prefer to talk now? Call <a href="tel:+15059914180">505.991.4180</a>.</p>
@@ -540,6 +548,11 @@ const WORSENING = ['Yes', 'No', 'Not sure'];
           name: `${contact.firstName} ${contact.lastName}`.trim(),
           phone: contact.phone,
           message: buildMessage(),
+          // No <form> here (this page builds its own JS payload), so the
+          // hCaptcha widget's response has to be read off the DOM by hand
+          // rather than riding along in a FormData the way contact-us.astro
+          // gets it for free.
+          'h-captcha-response': document.querySelector('[name="h-captcha-response"]')?.value || '',
         }),
       });
       const data = await res.json();
@@ -563,6 +576,8 @@ const WORSENING = ['Yes', 'No', 'Not sure'];
 
   showStep('landing');
 </script>
+
+<script src="https://web3forms.com/client/script.js" async defer></script>
 
 <style is:global>
   /* Global, not scoped: most of this page's markup (chips, photo thumbs,
