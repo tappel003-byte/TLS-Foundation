@@ -131,6 +131,10 @@ const schema = [
           real evaluation giving way to sales volume. So we decided to do it differently. New Mexico is
           home, and the people calling us deserve better than a sales process dressed up as an inspection.
         </p>
+        <div class="pull-quote">
+          <p>Albuquerque foundation repair, done differently. All of New Mexico, really.</p>
+          <p>Investigation first, then the right repair, if your house needs one at all.</p>
+        </div>
         <p class="story-closer">That's still the whole idea.</p>
       </div>
     </section>
@@ -598,6 +602,27 @@ const schema = [
     border-top: 1px solid var(--stone);
     margin-top: 8px;
   }
+  /* Same pull-quote treatment as the reference/article pages
+     (expansive-soil, collapsible-soil, what-to-do). --sand is the
+     homepage token for the same #f5efe6 those pages call --tls-sand. */
+  .story .pull-quote {
+    margin: 40px 0;
+    padding: 32px 40px;
+    border-left: 3px solid var(--gold-text);
+    background: var(--sand);
+  }
+  .story .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px !important;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--blue) !important;
+    line-height: 1.55 !important;
+    margin-bottom: 0 !important;
+  }
+  .story .pull-quote p + p {
+    margin-top: 12px !important;
+  }
   .stat-band {
     background: var(--blue);
     padding: 72px var(--gutter);
@@ -1034,6 +1059,9 @@ const schema = [
   }
 
   @media (max-width: 768px) {
+    .story .pull-quote {
+      padding: 24px 24px;
+    }
     .stat-number {
       font-size: 80px;
       letter-spacing: -2px;
