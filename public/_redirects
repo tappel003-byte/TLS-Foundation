@@ -1,4 +1,12 @@
+# About aliases. Both currently land on /our-approach until a real About
+# page is published; retarget these lines together then. Trailing-slash
+# sources are listed separately because _redirects matching is exact.
+/about                 /our-approach       301
+/about/                /our-approach       301
 /about-us              /our-approach       301
+/about-us/             /our-approach       301
+/contact               /contact-us         301
+/contact/              /contact-us         301
 /home                  /                   301
 /foundation-repair-faq /common-concerns    301
 /sitemap.xml           /sitemap-index.xml  301
