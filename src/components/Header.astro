@@ -87,7 +87,10 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   <div class="site-header-inner">
     <div class="header-brand">
       <Logo size="header" />
-      <a class="phone-cta" href="tel:5059914180">(505) 991-4180</a>
+      <a class="phone-cta" href="tel:5059914180" aria-label="Call (505) 991-4180">
+        <span class="phone-cta-full">(505) 991-4180</span>
+        <span class="phone-cta-compact">505-991-4180</span>
+      </a>
     </div>
 
     <nav class="site-nav" aria-label="Primary">
@@ -196,6 +199,19 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     flex-direction: column;
     align-items: center;
     gap: 6px;
+  }
+  /* Below the desktop nav breakpoint the number has to sit in the
+     header row itself -- logo left, tap-to-call, then the menu toggle.
+     Desktop keeps the stacked brand + number under the wordmark. */
+  @media (max-width: 1023px) {
+    .header-brand {
+      flex: 1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
   }
   .site-nav {
     /* flex: 1 fills the row and justify-content: flex-end on the list
@@ -330,16 +346,34 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     color: var(--gold-light);
   }
   .phone-cta {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-family: 'DM Mono', monospace;
     font-size: 14px;
     font-weight: 400;
     color: var(--gold-light);
     letter-spacing: 0.05em;
     text-decoration: none;
+    white-space: nowrap;
   }
   .phone-cta:hover {
     color: #fff;
+  }
+  .phone-cta-compact {
+    display: none;
+  }
+  @media (max-width: 1023px) {
+    .phone-cta {
+      margin-left: auto;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 2px;
+      flex-shrink: 0;
+    }
+    :global(.wordmark.header) {
+      flex-shrink: 0;
+    }
   }
   .mobile-toggle {
     margin-left: auto;
@@ -352,6 +386,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     justify-content: space-between;
     cursor: pointer;
     padding: 0;
+  }
+  @media (max-width: 1023px) {
+    .mobile-toggle {
+      margin-left: 12px;
+      flex-shrink: 0;
+    }
   }
   .mobile-toggle span {
     display: block;
@@ -442,6 +482,30 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
    * laptop/desktop widths -- true mobile/tablet still gets the
    * hamburger menu, which is the better touch UI at that size anyway.
    */
+  /* Full "(505) 991-4180" does not fit beside the wordmark and toggle
+     at 320px; keep the same tel: link, just the shorter digit grouping. */
+  @media (max-width: 359px) {
+    .site-header-inner {
+      gap: 8px;
+      padding: 12px 10px;
+    }
+    .header-brand {
+      gap: 8px;
+    }
+    .phone-cta {
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+    .phone-cta-full {
+      display: none;
+    }
+    .phone-cta-compact {
+      display: inline;
+    }
+    .mobile-toggle {
+      margin-left: 8px;
+    }
+  }
   @media (min-width: 1024px) {
     .site-nav {
       display: block;
